@@ -6,17 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/MainMenu/APP_MainMenu.unity
-    guid: 1a22e51051093ea4c95343af422696b5
+    path: Assets/FinalProjectMainMenu/FInalProject_Menu.unity
+    guid: 5dc5ce2d287944140bdea52b3c919996
   - enabled: 1
-    path: Assets/MG_Soccer/Soccer_Scene.unity
-    guid: c16dbb5135c2f8846a4e25101aa74b94
-  - enabled: 1
-    path: Assets/MG_Plinko/Plinko_Scene.unity
-    guid: ed91bcf2e12ca6d47a9f5af33746bac0
-  - enabled: 1
-    path: Assets/MG_Combat/Combat_Scene.unity
-    guid: 2c111b5daa14b0843809d542708d08e3
+    path: Assets/FinalProject/EndlessBarrels_Scene.unity
+    guid: a03321c46b044794a88f8604def76ba8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
