@@ -140,6 +140,7 @@ public class PlayerController : MonoBehaviour
         {
             Destroy(barrel.gameObject);
             LoseLife();
+            source.PlayOneShot(clip_hit);
         }
     }
 
@@ -157,7 +158,6 @@ public class PlayerController : MonoBehaviour
         if (playerLives == 0)
         {
             GameOver();
-            source.PlayOneShot(clip_hit);
         }
     }
 
