@@ -19,7 +19,7 @@ public class OilBarrel : MonoBehaviour
     {
         if (other.CompareTag("barrelPrefab"))
         {
-            Destroy(gameObject, BarrrelPrefab);
+            Destroy(gameObject);
         }
 
     }

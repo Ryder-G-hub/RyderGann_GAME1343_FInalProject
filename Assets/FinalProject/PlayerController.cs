@@ -20,6 +20,8 @@ public class PlayerController : MonoBehaviour
 
     public AudioClip clip_hit;
 
+    public AudioSource source;
+
     public int inputNumber = 1;
     public int playerScore = 0;
     public int playerLives = 3;
@@ -33,6 +35,7 @@ public class PlayerController : MonoBehaviour
         rb  = GetComponent<Rigidbody>();
         UpdateScoreText();
         UpdateLivesText();
+        source = gameObject.AddComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -78,6 +81,9 @@ public class PlayerController : MonoBehaviour
             Vector3 velocity = rb.linearVelocity;
             velocity.y = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
             rb.linearVelocity = velocity;
+            source.PlayOneShot(clip_jump);
+        
+           
         }
 
         jumpHeld = jumpPressed;
@@ -142,6 +148,7 @@ public class PlayerController : MonoBehaviour
         if (isGameOver)
         {
             return;
+            
         }
 
         playerLives = Mathf.Max(playerLives - 1, 0);
@@ -150,6 +157,7 @@ public class PlayerController : MonoBehaviour
         if (playerLives == 0)
         {
             GameOver();
+            source.PlayOneShot(clip_hit);
         }
     }
 

@@ -1722,7 +1722,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarrrelPrefab
   scoreGiven: 100
-  lifetime: 80
+  lifetime: 70
   scored: 0
 --- !u!1 &1315052438
 GameObject:
