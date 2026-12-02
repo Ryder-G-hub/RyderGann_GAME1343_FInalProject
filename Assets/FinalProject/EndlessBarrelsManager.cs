@@ -29,8 +29,8 @@ public class EndlessBarrelsManager : MonoBehaviour
 
     public void UpdateUI()
     {
-        playerScorefield.text = playerScorefield.ToString();
-        playerLivesfield.text = playerLivesfield.ToString();
+        playerScorefield.text = gameScore.ToString();
+        playerLivesfield.text = playerLives.ToString();
     }
 
     public void AddScore(int value)
@@ -41,5 +41,10 @@ public class EndlessBarrelsManager : MonoBehaviour
     public void RemoveLife(int value)
     {
         playerLives -= value;
+    }
+
+    public void EndGame()
+    {
+        Debug.Log("End Gsme"); 
     }
 }

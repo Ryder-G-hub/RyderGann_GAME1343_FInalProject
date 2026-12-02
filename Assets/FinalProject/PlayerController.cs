@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -9,14 +10,26 @@ public class PlayerController : MonoBehaviour
     public int inputNumber = 1;
     public int playerScore = 0;
     public int playerLives = 3;
-    private bool isGrounded;
+    private bool isGrounded = true;
+
+    public AudioSource source;
+
+    public AudioClip clip_jump;
+
+    public AudioClip clip_hit;
+
+    
     public float jumpforce = 1000;
+
+    public float BarrelViewDistance = 25f; 
+
     InputData data;
     Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb  = GetComponent<Rigidbody>();
+        source = gameObject.AddComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -27,7 +40,7 @@ public class PlayerController : MonoBehaviour
         MovePlayer(data.leftStick.x);
         JumpPlayer(data.leftStick.y);
 
-        
+        CheckForBarrelBelowUs();
 
        
     }
@@ -47,7 +60,9 @@ public class PlayerController : MonoBehaviour
         // Facing up X X+  
         if (value > 0) { PlayerModel.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0)); }
         // Facing down X X-
-        else { PlayerModel.transform.rotation = Quaternion.Euler(new Vector3(0, 180, 0));  } 
+        else { PlayerModel.transform.rotation = Quaternion.Euler(new Vector3(0, 180, 0));  }
+
+        
 
     }
     public void JumpPlayer(float value)
@@ -56,12 +71,32 @@ public class PlayerController : MonoBehaviour
         if (!IsGrounded()) { return; }
 
         rb.AddForce(Vector3.up * jumpforce);
-
+        source.PlayOneShot(clip_jump);
     }
 
     public bool IsGrounded()
     {
         // stub code. 
         return true; 
+    }
+
+    public void CheckForBarrelBelowUs()
+    {
+        RaycastHit hit;
+
+        // finish ray cast 
+        // direction: Vector3.down 
+        // postion : gameObject.transform.position
+        // distance : BarrelViewDistance
+        bool hashit = Physics.Raycast(gameObject.transform.position, Vector3.down, out hit, BarrelViewDistance); 
+
+        if (hashit)
+        {
+            // check if it's a barrel 
+            source.PlayOneShot(clip_hit);
+
+        }
+            
+
     }
 }

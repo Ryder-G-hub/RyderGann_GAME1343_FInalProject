@@ -58,12 +58,12 @@ public class BarrelSpawner : MonoBehaviour
         barrel.SetActive(true);
 
         BarrrelPrefab barrelScript = barrel.GetComponent<BarrrelPrefab>();
-        if (barrelScript != null)
+        if (barrelScript)
         {
-            barrelScript.scored = false;
+            
         }
         Collider barrelCollider = barrel.GetComponent<Collider>();
-        if (spawnerCollider != null && barrelCollider != null)
+        if (spawnerCollider && barrelCollider)
         {
             Physics.IgnoreCollision(spawnerCollider, barrelCollider);
         }

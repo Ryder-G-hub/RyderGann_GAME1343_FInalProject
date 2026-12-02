@@ -3,8 +3,8 @@
 --- !u!1 &6825229426535769278
 GameObject:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 9197934844495309549, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-  m_PrefabInstance: {fileID: 142883993287906795}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
@@ -24,8 +24,8 @@ GameObject:
 --- !u!4 &3378639483573397561
 Transform:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-  m_PrefabInstance: {fileID: 142883993287906795}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6825229426535769278}
   serializedVersion: 2
@@ -39,16 +39,16 @@ Transform:
 --- !u!33 &4329756393169527191
 MeshFilter:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 6542119263015898296, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-  m_PrefabInstance: {fileID: 142883993287906795}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6825229426535769278}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &6213302309625691865
 MeshRenderer:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 3342814194614953976, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-  m_PrefabInstance: {fileID: 142883993287906795}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6825229426535769278}
   m_Enabled: 1
@@ -96,8 +96,8 @@ MeshRenderer:
 --- !u!136 &8705739380186365251
 CapsuleCollider:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 350362151355336938, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-  m_PrefabInstance: {fileID: 142883993287906795}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6825229426535769278}
   m_Material: {fileID: 0}
@@ -108,7 +108,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -119,8 +119,8 @@ CapsuleCollider:
 --- !u!54 &6427636184418847812
 Rigidbody:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 4058512381092433108, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-  m_PrefabInstance: {fileID: 142883993287906795}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6825229426535769278}
   serializedVersion: 5
@@ -143,6 +143,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
+--- !u!114 &174226839871755848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6825229426535769278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8051141828b941441adfd4c9f5ff7cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarrrelPrefab
+  barrelHasScored: 0
+  scoreGiven: 100
+  lifetime: 80
 --- !u!1 &7649643635768245748
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,77 +190,3 @@ Transform:
   - {fileID: 3378639483573397561}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &142883993287906795
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4977466729737217044}
-    m_Modifications:
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5032387737474653051, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9197934844495309549, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      propertyPath: m_Name
-      value: BarrelModel
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9197934844495309549, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 174226839871755848}
-  m_SourcePrefab: {fileID: 100100000, guid: cd338e76ca1e2524d84c3254a33b2e27, type: 3}
---- !u!114 &174226839871755848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6825229426535769278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8051141828b941441adfd4c9f5ff7cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BarrrelPrefab
-  scoreGiven: 100
-  lifetime: 80

@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class BarrrelPrefab : MonoBehaviour
 {
+
+    public bool barrelHasScored = false; 
     public int scoreGiven = 100;
     public float lifetime = 80;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
