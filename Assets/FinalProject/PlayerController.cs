@@ -70,8 +70,9 @@ public class PlayerController : MonoBehaviour
         if (value <= .75f) { return;  }
         if (!IsGrounded()) { return; }
 
+
         rb.AddForce(Vector3.up * jumpforce);
-        source.PlayOneShot(clip_jump);
+//        source.PlayOneShot(clip_jump);
     }
 
     public bool IsGrounded()
@@ -92,8 +93,15 @@ public class PlayerController : MonoBehaviour
 
         if (hashit)
         {
+            Debug.Log("hit: " + hit.collider.gameObject.name); 
+            BarrrelPrefab bp = hit.collider.gameObject.GetComponentInParent<BarrrelPrefab>(); 
+            if (bp)
+            {
+                Debug.Log("Found Barrel");
+                bp.OnPlayerOver(); 
+            }
             // check if it's a barrel 
-            source.PlayOneShot(clip_hit);
+        //    source.PlayOneShot(clip_hit);
 
         }
             

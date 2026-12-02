@@ -20,13 +20,26 @@ public class BarrrelPrefab : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log(collision.gameObject.name);
+        // Debug.Log(collision.gameObject.name);
 
         PlayerController pc = collision.gameObject.GetComponentInParent<PlayerController>();
         if (pc)
         {
             Debug.Log("Hit player"); 
         }
+    }
+
+    public void OnPlayerOver()
+    {
+        if (barrelHasScored) { return;  }
+
+        barrelHasScored = true;
+        EndlessBarrelsManager.Instance.AddScore(scoreGiven);
+        // Play sound here
+
+        Destroy(gameObject, .3f); 
+
+
     }
     
 }

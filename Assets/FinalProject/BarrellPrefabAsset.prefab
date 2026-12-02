@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 6213302309625691865}
   - component: {fileID: 8705739380186365251}
   - component: {fileID: 6427636184418847812}
-  - component: {fileID: 174226839871755848}
   m_Layer: 0
   m_Name: BarrelModel
   m_TagString: Untagged
@@ -143,21 +142,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
---- !u!114 &174226839871755848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6825229426535769278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8051141828b941441adfd4c9f5ff7cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BarrrelPrefab
-  barrelHasScored: 0
-  scoreGiven: 100
-  lifetime: 80
 --- !u!1 &7649643635768245748
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,8 +151,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4977466729737217044}
+  - component: {fileID: 7302220133086884908}
   m_Layer: 0
-  m_Name: BarrellPrefab
+  m_Name: BarrellPrefabAsset
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -190,3 +175,18 @@ Transform:
   - {fileID: 3378639483573397561}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7302220133086884908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7649643635768245748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8051141828b941441adfd4c9f5ff7cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarrrelPrefab
+  barrelHasScored: 0
+  scoreGiven: 100
+  lifetime: 80

@@ -13,7 +13,7 @@ public class FinalProjectButtonManager : MonoBehaviour
     }
     public void GoToEndlessBarrels()
     {
-        Debug.Log("EndlessBarrels_Scene");
+        Debug.Log("Play");
         SceneManager.LoadScene(EndlessBarrels_Scene);
     }
     public void ExitApplication()
