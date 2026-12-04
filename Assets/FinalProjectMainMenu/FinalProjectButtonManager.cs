@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class FinalProjectButtonManager : MonoBehaviour
 {
     string FinalProject_Menu = "FinalProject_Menu";
-    string EndlessBarrels_Scene = "EndessBarrels_Scene";
+    string EndlessBarrels_Scene = "EndlessBarrels_Scene";
 
     public void GoToMainMenu()
     {

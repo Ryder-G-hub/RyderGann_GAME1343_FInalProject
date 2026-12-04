@@ -1,15 +1,27 @@
 using JetBrains.Annotations;
+using System.Collections;
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public static PlayerController instance; 
+
     public GameObject PlayerModel; 
     public float moveSpeed = 4f;
     public float gravity = -9.8f;
     public int inputNumber = 1;
     public int playerScore = 0;
     public int playerLives = 3;
+
+    public float checkGroundDistance = 0.2f;
+
+    public float jumpOverCheckDistance = 4.0f;
+
+    bool jumpHeld = false;
+
+    bool isGameOver = false;
     private bool isGrounded = true;
 
     public AudioSource source;
@@ -21,24 +33,42 @@ public class PlayerController : MonoBehaviour
     
     public float jumpforce = 1000;
 
-    public float BarrelViewDistance = 25f; 
+    public float BarrelViewDistance = 25f;
+
+    public bool IsActive = true;
+
+    bool JumpKeyPressed = false;
+    public float JumpDelay = 1f; 
 
     InputData data;
     Rigidbody rb;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+
+    private void Awake()
+    {
+        // lazy singleton
+        instance = this; 
+    }
+
     void Start()
     {
         rb  = GetComponent<Rigidbody>();
         source = gameObject.AddComponent<AudioSource>();
+        IsActive = true;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!IsActive) { return;  }
+
         data = InputPoller.reference.GetInput(inputNumber);
 
         MovePlayer(data.leftStick.x);
-        JumpPlayer(data.leftStick.y);
+        if (!JumpKeyPressed)
+        {
+            JumpPlayer(data.leftStick.y);
+        }
 
         CheckForBarrelBelowUs();
 
@@ -67,12 +97,24 @@ public class PlayerController : MonoBehaviour
     }
     public void JumpPlayer(float value)
     {
+       
         if (value <= .75f) { return;  }
         if (!IsGrounded()) { return; }
+        if (JumpKeyPressed) { return; }
 
+        StartCoroutine(Cooldown());
 
         rb.AddForce(Vector3.up * jumpforce);
-//        source.PlayOneShot(clip_jump);
+        SoundManager.self.PlayPlayerJump(); 
+    }
+
+   IEnumerator Cooldown()
+    {
+        Debug.Log("Press");
+        JumpKeyPressed = true;
+        yield return new WaitForSeconds(JumpDelay);
+        //yield return new WaitForEndOfFrame();
+        JumpKeyPressed = false;
     }
 
     public bool IsGrounded()
@@ -101,10 +143,13 @@ public class PlayerController : MonoBehaviour
                 bp.OnPlayerOver(); 
             }
             // check if it's a barrel 
-        //    source.PlayOneShot(clip_hit);
+            source.PlayOneShot(clip_hit);
 
         }
             
 
     }
+
+
+ 
 }

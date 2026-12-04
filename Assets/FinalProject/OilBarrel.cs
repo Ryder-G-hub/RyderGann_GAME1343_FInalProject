@@ -2,17 +2,15 @@ using UnityEngine;
 
 public class OilBarrel : MonoBehaviour
 {
-    public GameObject barrelPrefab;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnTriggerEnter(Collider other)   
     {
-        
-    }
+        //Debug.Log("Hit " + other.gameObject.name);
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        BarrrelPrefab barrel = other.gameObject.GetComponentInParent<BarrrelPrefab>();
+
+        if (barrel)
+        {
+            barrel.OnRemoveFromWorld(); 
+        }
     }
 }

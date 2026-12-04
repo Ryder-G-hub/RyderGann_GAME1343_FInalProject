@@ -6,7 +6,9 @@ public class BarrrelPrefab : MonoBehaviour
     public bool barrelHasScored = false; 
     public int scoreGiven = 100;
     public float lifetime = 80;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public float DestroyDelay = .3f; 
+
     void Start()
     {
         Destroy(gameObject, lifetime);
@@ -18,16 +20,6 @@ public class BarrrelPrefab : MonoBehaviour
         
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        // Debug.Log(collision.gameObject.name);
-
-        PlayerController pc = collision.gameObject.GetComponentInParent<PlayerController>();
-        if (pc)
-        {
-            Debug.Log("Hit player"); 
-        }
-    }
 
     public void OnPlayerOver()
     {
@@ -37,9 +29,18 @@ public class BarrrelPrefab : MonoBehaviour
         EndlessBarrelsManager.Instance.AddScore(scoreGiven);
         // Play sound here
 
-        Destroy(gameObject, .3f); 
+        Destroy(gameObject, DestroyDelay); 
 
 
     }
-    
+
+    public void OnRemoveFromWorld()
+    {
+        // Play sound here
+
+        Destroy(gameObject, DestroyDelay);
+
+
+    }
+
 }
